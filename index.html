@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6ef">
+  <title>Доска комментариев</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="intro">
+      <span class="intro-icon" aria-hidden="true"><span class="bubble"></span></span>
+      <h1>Доска комментариев</h1>
+      <p>Поделитесь мнением или оставьте вопрос.</p>
+    </header>
+
+    <div class="board">
+      <section class="panel composer" aria-labelledby="composer-title">
+        <h2 id="composer-title">Новый комментарий</h2>
+        <form id="comment-form" novalidate>
+          <div class="field">
+            <label for="author">Имя</label>
+            <input id="author" name="author" type="text" autocomplete="given-name" placeholder="Например, Анна" required aria-describedby="author-hint author-error">
+            <div class="field-meta">
+              <p id="author-hint">От 2 до 30 символов</p>
+              <span id="author-count" class="field-count" aria-hidden="true">0 / 30</span>
+            </div>
+            <p id="author-error" class="field-error" aria-live="polite" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="message">Комментарий</label>
+            <textarea id="message" name="message" rows="4" placeholder="Напишите комментарий" required aria-describedby="message-hint message-error"></textarea>
+            <div class="field-meta">
+              <p id="message-hint">От 1 до 200 символов</p>
+              <span id="message-count" class="field-count" aria-hidden="true">0 / 200</span>
+            </div>
+            <p id="message-error" class="field-error" aria-live="polite" hidden></p>
+          </div>
+
+          <button type="submit" class="submit-button">
+            <span class="plus-icon" aria-hidden="true"></span>
+            Добавить
+          </button>
+        </form>
+      </section>
+
+      <section class="panel discussion" aria-labelledby="discussion-title">
+        <div class="discussion-heading">
+          <h2 id="discussion-title">Комментарии</h2>
+          <p class="total" id="comment-total" role="status">Всего 0</p>
+        </div>
+        <p id="empty-state" class="empty-state">Комментариев пока нет</p>
+        <ul id="comments" class="comments" aria-label="Комментарии" hidden></ul>
+      </section>
+    </div>
+
+    <noscript><p class="no-script">Включите JavaScript, чтобы добавлять и удалять комментарии.</p></noscript>
+  </main>
+</body>
+</html>
